@@ -364,7 +364,10 @@ async function buildPrivacy() {
         body = renderParas(paras.map(tr));
       }
       if (headKey === 'sections.contactHeading' && config.supportEmail) {
-        body += `\n    <p><a href="mailto:${esc(config.supportEmail)}">${esc(config.supportEmail)}</a></p>`;
+        const mail = `<a href="mailto:${esc(config.supportEmail)}">${esc(config.supportEmail)}</a>`;
+        const text = tr('sections.contactBody');
+        // Since 12 Dec 2026 the app text carries the address as {email}; older text gets it appended.
+        body = text.includes('{email}') ? `    <p>${esc(text).replace('{email}', mail)}</p>` : body + `\n    <p>${mail}</p>`;
       }
       return `    <section>\n    <h2>${esc(heading)}</h2>\n${body}\n    </section>`;
     }).join('\n');
