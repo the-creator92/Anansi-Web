@@ -11,6 +11,6 @@
   "waitlistFormAction": "",
   "flags": {
     "two_iphone_test": false,
-    "app_store_live": true
+    "app_store_live": false
   }
 }
