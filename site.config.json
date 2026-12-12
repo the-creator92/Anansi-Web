@@ -1,0 +1,16 @@
+{
+  "supportEmail": "",
+  "legalName": "",
+  "legalAddress": "",
+  "appStoreUrl": "https://apps.apple.com/app/id6777531426",
+  "campaign": {
+    "home": "",
+    "family": "",
+    "traveller": ""
+  },
+  "waitlistFormAction": "",
+  "flags": {
+    "two_iphone_test": false,
+    "app_store_live": true
+  }
+}

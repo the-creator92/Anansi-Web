@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="pt" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#1c2f5c">
+<title>Política de privacidade | Anansi</title>
+<meta name="description" content="O Anansi guarda tudo neste dispositivo. Sem conta, sem análises e sem rastreio. Os seus documentos só saem do telefone se decidir partilhá-los ou fazer cópia.">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="cover">
+  <div class="wrap">
+    <nav class="bar" aria-label="Anansi">
+      <a class="brand" href="../../index.html" aria-label="Anansi home">Anansi</a>
+      
+    </nav>
+    <div class="hero">
+      <h1>Política de privacidade</h1>
+      <p class="lede">Última atualização: 8 de dezembro de 2026, Versão da app: 1.0.0</p>
+    </div>
+  </div>
+</header>
+<main id="main">
+  <div class="wrap">
+    <div class="policy">
+    <section>
+    <h2>Em resumo</h2>
+    <p>O Anansi guarda tudo neste dispositivo. Sem conta, sem análises e sem rastreio. Os seus documentos só saem do telefone se decidir partilhá-los ou fazer cópia.</p>
+    </section>
+    <section>
+    <h2>O que guardamos</h2>
+    <ul><li>As suas viagens, documentos, fotos e PDF são cifrados com AES-256 e guardados apenas na área isolada desta app no seu dispositivo.</li><li>Títulos de documentos, texto OCR, nomes de viagem, listas de países, nomes de pastas e etiquetas são cifrados individualmente com uma chave do porta-chaves do iOS. Duas pequenas exceções, para o iOS os mostrar fora da app: os nomes das viagens ativas (para a folha de partilha) e, se o deixar ativo, o nome da próxima viagem no widget, que pode então ser lido sem desbloquear no ecrã principal e no ecrã bloqueado.</li><li>As chaves de cifra são geradas no seu telefone, guardadas só para este dispositivo e nunca incluídas em cópias do iCloud ou do dispositivo. As suas cópias usam uma chave própria; a única cópia fora do telefone é a frase de recuperação de 24 palavras que escreve (e os cartões de recuperação que distribuir).</li></ul>
+    </section>
+    <section>
+    <h2>O que não guardamos</h2>
+    <ul><li>Sem conta: o Anansi nunca pede o seu email, nome ou número de telefone. O que escreve por si (um cartão de emergência, uma caixa de correio ligada) fica neste telefone.</li><li>Sem análises de utilização, relatórios de falhas, identificadores de publicidade ou rastreio, e sem nenhum SDK de terceiros que contacte um servidor. As compras passam diretamente pela App Store da Apple.</li><li>Nenhuma cópia dos seus documentos na nossa infraestrutura — porque não temos infraestrutura que trate os seus dados.</li></ul>
+    </section>
+    <section>
+    <h2>Autorizações no dispositivo</h2>
+    <p><strong>A câmara e a fototeca</strong> só são usadas quando adiciona um documento ou fotografa um código de família. As imagens ficam no dispositivo.</p>
+    <p><strong>Face ID / Touch ID</strong> serve para desbloquear o cofre e autorizar ações sensíveis como exportar uma cópia. Os dados biométricos nunca saem do Secure Enclave.</p>
+    <p><strong>As notificações</strong> são criadas no seu telefone e nunca enviadas para lado nenhum: um aviso antes de um documento expirar, uma verificação do passaporte duas vezes por ano (15 de abril e 15 de outubro), 90 dias antes de uma viagem o que tem de tratar para a entrada, uma contagem decrescente antes da partida, uma mensagem depois de uma viagem e mais tarde outra sobre a próxima viagem, e um resumo dos seus documentos guardados se não abrir o Anansi durante um ano. A maioria dos tipos liga-se ou desliga-se em Definições → Lembretes (a verificação do passaporte acompanha «Validade de documentos»); os lembretes 90 dias antes de uma viagem ligam-se por viagem, no formulário da viagem.</p>
+    </section>
+    <section>
+    <h2>Quando o Anansi usa a internet</h2>
+    <p>O seu cofre funciona totalmente offline. O Anansi nunca se liga a um servidor sem a sua permissão. Se o permitir, o Anansi obtém informação pública de viagem: regras de vistos e contactos de embaixadas dos nossos ficheiros públicos no GitHub, e páginas de destinos e embaixadas da Wikipédia. Esses pedidos contêm apenas nomes ou códigos de países, nunca as suas viagens, documentos ou algo sobre si. Como qualquer site, o GitHub e a Wikipédia veem o endereço IP do pedido. Pode desativar isto a qualquer momento nas Definições. O ecrã de compra contacta a App Store para mostrar o preço e tratar da compra. Quando pede ao Anansi para guardar uma página web que partilhou com ele, o Anansi abre essa página uma vez; o site vê essa visita como qualquer outra, e a página também pode carregar elementos de outros sites, como num navegador. Se ativar a atualização por wifi, o Anansi procura, enquanto está aberto, os telefones da sua família na mesma rede wifi e liga-se a eles diretamente; nada passa pela internet. Se ligar uma caixa de correio, o Anansi só se liga a esse fornecedor (a Microsoft, no caso do Outlook) ao ligá-la (para verificar a palavra-passe ou para iniciar sessão na Microsoft) e quando procura ou adiciona, diretamente deste telefone. Nada é marcado como lido e nada é enviado.</p>
+    </section>
+    <section>
+    <h2>Reconhecimento de texto (OCR)</h2>
+    <p>O reconhecimento de texto acontece totalmente no seu telefone, com o reconhecimento de texto que faz parte do iOS (Apple Vision). As imagens não são enviadas para lado nenhum. O texto extraído é cifrado antes de ser guardado.</p>
+    </section>
+    <section>
+    <h2>Cópias que cria</h2>
+    <p>Pode exportar um ficheiro de cópia .vault. É cifrado com AES-256-GCM com uma chave de cópia aleatória que só existe no seu telefone e na frase de recuperação de 24 palavras que escreve (ou nos cartões de recuperação das suas pessoas de confiança). O Anansi nunca recebe uma cópia do ficheiro nem das palavras. Onde o guarda depois — iCloud Drive, pen USB, email para si — é escolha sua e rege-se pela política de privacidade desse serviço.</p>
+    </section>
+    <section>
+    <h2>Compras</h2>
+    <p>O Anansi Ilimitado e o Anansi Família são compras únicas na app, tratadas inteiramente pela App Store da Apple. A própria App Store verifica a compra no seu telefone. Além da Apple, ninguém recebe nada, e o Anansi nunca vê os seus dados de pagamento. O Anansi Família funciona com a Partilha com a família da Apple: todos na sua família Apple também o recebem.</p>
+    </section>
+    <section>
+    <h2>Crianças</h2>
+    <p>O Anansi não se destina a crianças com menos de 13 anos e não recolhe conscientemente dados de ninguém — adultos incluídos.</p>
+    </section>
+    <section>
+    <h2>Alterações</h2>
+    <p>Se esta política mudar, a nova versão chega com a próxima atualização e fica visível aqui nas Definições. Como não recolhemos dados, não há alteração retroativa possível sobre dados que tenhamos — não há nenhuns.</p>
+    </section>
+    <section>
+    <h2>APIs do sistema que usamos</h2>
+    <p>A Apple exige que as apps declarem as APIs sensíveis do sistema que usam. O Anansi usa as seguintes, todas para o funcionamento da app e nunca para rastrear:</p>
+    <ul><li>Espaço em disco — para verificar se há espaço antes de guardar um ficheiro cifrado.</li><li>Datas de ficheiros — para saber se um ficheiro em cache (ex.: dados de embaixadas) ainda está atualizado.</li><li>User Defaults / Porta-chaves — para a preferência do ecrã de bloqueio do Anansi, definições de notificações e chaves. Não são guardados dados pessoais aqui.</li></ul>
+    <p>Nenhuma destas APIs é usada para criar um perfil, identificá-lo ou partilhar dados com terceiros.</p>
+    </section>
+    <section>
+    <h2>Contacto</h2>
+    <p>Dúvidas? Contacte-nos através do formulário de contacto desta app na App Store.</p>
+    </section>
+    </div>
+  </div>
+</main>
+<footer>
+  <div class="wrap">
+    <ul>
+      <li><a href="index.html">Privacy</a></li>
+      <li><a href="../../support/index.html" lang="en" hreflang="en">Support (English)</a></li>
+    </ul>
+    <nav aria-label="Language">
+      <ul>
+          <li><a href="../../privacy/index.html" lang="en" hreflang="en">English</a></li>
+          <li><a href="../../es/privacy/index.html" lang="es" hreflang="es">Español</a></li>
+          <li><a href="../../fr/privacy/index.html" lang="fr" hreflang="fr">Français</a></li>
+          <li><a href="../../de/privacy/index.html" lang="de" hreflang="de">Deutsch</a></li>
+          <li><span class="current" lang="pt" aria-current="page">Português</span></li>
+          <li><a href="../../it/privacy/index.html" lang="it" hreflang="it">Italiano</a></li>
+          <li><a href="../../nl/privacy/index.html" lang="nl" hreflang="nl">Nederlands</a></li>
+          <li><a href="../../ja/privacy/index.html" lang="ja" hreflang="ja">日本語</a></li>
+          <li><a href="../../zh/privacy/index.html" lang="zh" hreflang="zh">中文</a></li>
+          <li><a href="../../ar/privacy/index.html" lang="ar" hreflang="ar">العربية</a></li>
+      </ul>
+    </nav>
+    <p class="muted">Anansi is an app for iPhone.</p>
+    
+  </div>
+</footer>
+</body>
+</html>

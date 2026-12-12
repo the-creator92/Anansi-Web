@@ -1,0 +1,9 @@
+{
+  "name": "anansi-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON build.mjs",
+    "check": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON build.mjs > /dev/null && node check.mjs"
+  }
+}
