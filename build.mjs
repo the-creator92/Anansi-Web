@@ -16,6 +16,11 @@ const OUT = join(ROOT, 'docs');
 const REPO = resolve(process.env.ANANSI_REPO || join(ROOT, '..', 'TheVault'));
 const config = JSON.parse(readFileSync(join(ROOT, 'site.config.json'), 'utf8'));
 const flags = config.flags || {};
+/** Absolute address of the site: the own domain when set, else the GitHub Pages address. */
+const SITE = (config.customDomain ? `https://${config.customDomain}/` : config.siteUrl || '').replace(/\/?$/, '/');
+const abs = (file) => SITE + file.replace(/index\.html$/, '');
+const OG_LANGS = ['en', 'de', 'nl'];
+const OG_LOCALE = { en: 'en_US', de: 'de_DE', nl: 'nl_NL', es: 'es_ES', fr: 'fr_FR', pt: 'pt_PT', it: 'it_IT', ja: 'ja_JP', zh: 'zh_CN', ar: 'ar_SA' };
 
 const ALL_LANGS = ['en', 'es', 'fr', 'de', 'pt', 'it', 'nl', 'ja', 'zh', 'ar'];
 const RTL = new Set(['ar']);
@@ -100,7 +105,9 @@ function layout({ lang, slug, file, title, description, bodyHero, bodyMain, navM
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
 <link rel="icon" href="${assetPath(file, 'favicon.svg')}" type="image/svg+xml">
+<link rel="apple-touch-icon" href="${assetPath(file, 'apple-touch-icon.png')}">
 <link rel="stylesheet" href="${assetPath(file, 'style.css')}">
+${SITE ? headMeta({ lang, file, title, description, switchTargets }) : ''}
 </head>
 <body>
 <a class="skip" href="#main">${esc(t.skip)}</a>
@@ -144,6 +151,29 @@ ${bodyMain}
   writeFileSync(out, html);
 }
 
+/** Canonical, language alternates and link preview (Open Graph) tags. */
+function headMeta({ lang, file, title, description, switchTargets }) {
+  const og = OG_LANGS.includes(lang) ? lang : 'en';
+  const alts = switchTargets.map(([l, f]) => `<link rel="alternate" hreflang="${l}" href="${abs(f)}">`);
+  const en = switchTargets.find(([l]) => l === 'en');
+  if (en) alts.push(`<link rel="alternate" hreflang="x-default" href="${abs(en[1])}">`);
+  return [
+    `<link rel="canonical" href="${abs(file)}">`,
+    ...alts,
+    `<meta property="og:type" content="website">`,
+    `<meta property="og:site_name" content="Anansi">`,
+    `<meta property="og:title" content="${esc(title)}">`,
+    `<meta property="og:description" content="${esc(description)}">`,
+    `<meta property="og:url" content="${abs(file)}">`,
+    `<meta property="og:image" content="${SITE}assets/og-${og}.png">`,
+    `<meta property="og:image:width" content="1200">`,
+    `<meta property="og:image:height" content="630">`,
+    `<meta property="og:image:alt" content="Anansi">`,
+    `<meta property="og:locale" content="${OG_LOCALE[lang]}">`,
+    `<meta name="twitter:card" content="summary_large_image">`,
+  ].join('\n');
+}
+
 const ctaButton = (lang, pageKey) => {
   if (!flags.app_store_live || !config.appStoreUrl) return '';
   return `      <p><a class="btn" href="${esc(appStoreHref(pageKey))}">${esc(ui[lang].preorder)}</a></p>`;
@@ -152,17 +182,32 @@ const ctaButton = (lang, pageKey) => {
 const switchSite = (slug) => LANGS.map((l) => [l, pageFile(l, slug)]);
 
 // ------------------------------------------------------------ home
+const HOME_SHOTS = {
+  en: [['std-1', 'Travel documents in one place'], ['std-2', 'Ready at the desk, even offline'], ['std-4', 'Scan, and the fields fill in'], ['std-7', 'A checklist for every destination']],
+  de: [['std-1', 'Reisedokumente an einem Ort'], ['std-2', 'Bereit am Schalter, auch ohne Internet'], ['std-4', 'Scannen, und die Felder füllen sich'], ['std-7', 'Eine Checkliste pro Reiseziel']],
+  nl: [['std-1', 'Reisdocumenten op één plek'], ['std-2', 'Klaar aan de balie, ook zonder internet'], ['std-4', 'Scan, en de velden vullen zich'], ['std-7', 'Een checklist per bestemming']],
+};
+
 function buildHome(lang) {
   const c = home[lang];
   const t = ui[lang];
   const file = pageFile(lang, '');
   const feats = c.features.filter((f) => on(f.flag))
     .map((f) => `      <li><h3>${esc(f.h)}</h3><p>${esc(f.p)}</p></li>`).join('\n');
-  const hero = `      <p class="kicker">${esc(c.kicker)}</p>
+  const hero = `      <img class="app-icon" src="${assetPath(file, 'icon.png')}" width="96" height="96" alt="">
+      <p class="kicker">${esc(c.kicker)}</p>
       <h1>${esc(c.h1)}</h1>
       <p class="lede">${esc(c.lede)}</p>
 ${ctaButton(lang, 'home')}`;
+  // Store screenshots with their store captions (docs/marketing/store/<lang>.md, 1, 2, 4, 7).
+  const shots = HOME_SHOTS[lang].map(([name, alt]) => {
+    const { w, h } = pngSize(join(ROOT, 'src/static/img', lang, `${name}.png`));
+    return `      <li><img src="${assetPath(file, `img/${lang}/${name}.png`)}" width="${w}" height="${h}" alt="${esc(alt)}" loading="lazy"></li>`;
+  }).join('\n');
   const main = `    <p>${esc(c.intro)}</p>
+    <ul class="shots" tabindex="0" aria-label="${esc(t.screens)}">
+${shots}
+    </ul>
     <h2>${esc(c.featuresTitle)}</h2>
     <ul class="rows">
 ${feats}
@@ -249,7 +294,7 @@ ${blocks}
       <p class="muted">${esc(c.copyNote)}</p>
     </div>
     <h2>${esc(c.faqTitle)}</h2>
-    <ul class="faq-links">
+    <ul class="plain-list">
 ${faqLinks}
     </ul>
     <p><a href="${link(file, supportFile)}">${esc(t.allQuestions)}</a></p>
@@ -402,6 +447,52 @@ for (const lang of LANGS) {
   buildSupport(lang);
 }
 await buildPrivacy();
+
+// 404: GitHub Pages serves it for any missing path, so links are absolute.
+{
+  const t = ui.en;
+  const home = SITE || '/';
+  writeFileSync(join(OUT, '404.html'), `<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex">
+<title>${esc(t.notFoundTitle)} | Anansi</title>
+<link rel="icon" href="${home}assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="${home}assets/style.css">
+</head>
+<body>
+<header class="cover">
+  <div class="wrap">
+    <nav class="bar" aria-label="Anansi"><a class="brand" href="${home}">Anansi</a></nav>
+    <div class="hero">
+      <h1>${esc(t.notFoundTitle)}</h1>
+      <p class="lede">${esc(t.notFoundBody)}</p>
+    </div>
+  </div>
+</header>
+<main id="main">
+  <div class="wrap">
+    <ul class="plain-list">
+      <li><a href="${home}">English</a></li>
+      <li><a href="${home}de/" lang="de">Deutsch</a></li>
+      <li><a href="${home}nl/" lang="nl">Nederlands</a></li>
+    </ul>
+  </div>
+</main>
+</body>
+</html>
+`);
+}
+
+if (SITE) {
+  const urls = pageList.map((f) => `  <url><loc>${abs(f)}</loc></url>`).join('\n');
+  writeFileSync(join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`);
+  writeFileSync(join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}sitemap.xml\n`);
+}
+if (config.customDomain) writeFileSync(join(OUT, 'CNAME'), `${config.customDomain}\n`);
 
 // ------------------------------------------------------------ report
 console.log(`Built ${pageList.length} pages into docs/ (privacy text from ${REPO}).`);

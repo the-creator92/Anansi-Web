@@ -31,6 +31,8 @@ export const ui = {
     contactBlock: 'Contact',
     choose: 'Choose your page',
     screens: 'Screenshots',
+    notFoundTitle: 'Page not found',
+    notFoundBody: 'This page does not exist (any more). Go to the home page:',
   },
   de: {
     skip: 'Zum Inhalt springen',

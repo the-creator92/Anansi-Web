@@ -11,6 +11,8 @@
   "waitlistFormAction": "",
   "flags": {
     "two_iphone_test": false,
-    "app_store_live": false
-  }
+    "app_store_live": true
+  },
+  "siteUrl": "https://the-creator92.github.io/Anansi-Web/",
+  "customDomain": ""
 }

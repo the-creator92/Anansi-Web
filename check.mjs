@@ -12,6 +12,8 @@ const ROOT = dirname(fileURLToPath(import.meta.url));
 const DOCS = join(ROOT, 'docs');
 const config = JSON.parse(readFileSync(join(ROOT, 'site.config.json'), 'utf8'));
 const flags = config.flags || {};
+// The site's own address (canonical, language alternates, the 404 page's links).
+const OWN_HOST = config.customDomain || (config.siteUrl ? new URL(config.siteUrl).host : '');
 
 function walk(dir) {
   return readdirSync(dir).flatMap((n) => {
@@ -58,6 +60,7 @@ for (const f of htmlFiles) {
       let host = '';
       try { host = new URL(val.startsWith('//') ? `https:${val}` : val).host; } catch { host = val; }
       if (attr === 'href' && host === 'apps.apple.com' && val.startsWith('https://')) continue;
+      if (attr === 'href' && host === OWN_HOST && val.startsWith('https://')) continue;
       if (attr === 'action' || attr === 'formaction') { externalAction++; continue; }
       fail(f, `external reference ${attr}="${val}"`);
     }
@@ -72,7 +75,7 @@ for (const f of htmlFiles) {
   const lang = (html.match(/<html lang="([^"]+)" dir="([^"]+)"/) || []);
   if (!lang[1]) fail(f, 'html lang/dir missing');
   if ((lang[1] === 'ar') !== (lang[2] === 'rtl')) fail(f, `dir="${lang[2]}" does not match lang="${lang[1]}"`);
-  for (const m of html.matchAll(/<img\b[^>]*>/g)) if (!/\balt="[^"]+"/.test(m[0])) fail(f, 'img without alt');
+  for (const m of html.matchAll(/<img\b[^>]*>/g)) if (!/\balt="[^"]*"/.test(m[0])) fail(f, 'img without alt'); // alt="" marks a decorative image
   for (const m of html.matchAll(/<input\b[^>]*\bid="([^"]+)"/g)) {
     if (!new RegExp(`<label[^>]*for="${m[1]}"`).test(html)) fail(f, `input #${m[1]} has no label`);
   }
@@ -93,7 +96,8 @@ for (const f of htmlFiles) {
   }
 
   // --- text: tags removed, plus alt/title/description attributes
-  const attrs = [...html.matchAll(/\b(?:alt|title|content|aria-label)="([^"]*)"/g)].map((m) => m[1]).join(' ');
+  // Link-preview tags hold the page's own address by design; they are not visible text.
+  const attrs = [...html.replace(/<meta property="og:(url|image)" content="[^"]*">/g, '').matchAll(/\b(?:alt|title|content|aria-label)="([^"]*)"/g)].map((m) => m[1]).join(' ');
   const text = html.replace(/<style[\s\S]*?<\/style>/gi, ' ').replace(/<[^>]+>/g, ' ') + ' ' + attrs;
   const plain = text.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>');
 

@@ -183,6 +183,13 @@ a {
   line-height: 1.15;
   color: var(--foil);
 }
+.app-icon {
+  display: block;
+  width: 72px;
+  height: 72px;
+  margin: 0 0 var(--lg);
+  border-radius: 16px;
+}
 .kicker {
   margin: 0 0 var(--sm);
   color: var(--foil-muted);
